@@ -2,7 +2,7 @@
 
 **Course:** CIC-307 Computer Networks  
 **Project:** NetArchitect Academic Mini-Project  
-**Repository:** `C:\Users\mudit\OneDrive\Desktop\NetArchitect`  
+**GitHub Repository:** [MuditRawat/NetArchitect](https://github.com/MuditRawat/NetArchitect)  
 **License:** Educational / Academic Use  
 
 ---
@@ -17,7 +17,7 @@ Network engineering students and administrators often struggle with:
 3. Designing deterministic OSPF area boundaries, Area Border Router (ABR) placements, and exterior BGP transit sessions.
 4. Manually generating error-prone Cisco IOS configuration CLI stanzas for heterogeneous device roles.
 
-**NetArchitect** solves this by providing a deterministic, rule-based recommendation and synthesis engine. It translates high-level scenario parameters into mathematical VLSM plans, hierarchical topologies, resilient OSPF/BGP routing architectures, and production-grade Cisco IOS configurations—all backed by formal technical justifications and packet-flow explainability.
+**NetArchitect** solves this by providing a deterministic, rule-based recommendation and synthesis engine. It translates high-level scenario parameters into mathematical VLSM plans, hierarchical topologies, resilient OSPF/BGP routing architectures, and deployment-oriented Cisco IOS configuration templates—all backed by formal technical justifications and packet-flow explainability.
 
 ---
 
@@ -92,7 +92,7 @@ NetArchitect is partitioned into modular, decoupled recommendation engines:
 5. **Topology Synthesis Engine (`app/engines/topology_engine.py`):**  
    Builds hierarchical (Core-Distribution-Access), Hub-and-Spoke, or Partial-Mesh topologies with graph-theoretic validation (cycle detection, bridge link identification, and SPOF detection).
 6. **Cisco IOS Configuration Generator (`app/engines/config_engine.py`):**  
-   Synthesizes deployment-ready Cisco IOS CLI stanzas for each device in the network:
+   Synthesizes structured Cisco IOS configuration stanzas for each device in the network:
    - Layer 2/3 isolation (VLAN databases and Spanning Tree restricted to switches; omitted on pure routers).
    - 802.1Q trunking with explicit allowed VLAN lists.
    - SVI default gateways matching VLSM allocations.
@@ -189,25 +189,26 @@ npm.cmd run build
 
 ---
 
-## 7. Submission Artifacts & Exports
+## 7. Configuration Exports & Engineering Log
 
 - **Configuration Exports:**
-  - `exports/campus_lan/`: 7 device `.cfg` files, combined config, and README.
-  - `exports/metro_man/`: 3 device `.cfg` files, combined config, and README.
-  - `exports/global_wan/`: 5 device `.cfg` files, combined config, and README.
-- **AI Audit Log & Packet Flow:**
-  - Located in root at [`ai_audit_log.md`](file:///c:/Users/mudit/OneDrive/Desktop/NetArchitect/ai_audit_log.md).
-  - Documents 4 genuine AI-generated networking mistakes discovered during development and an end-to-end packet-flow trace (Host-A to Server-B).
-- **Simulator Validation Guide:**
-  - Located at [`docs/simulator_validation_guide.md`](file:///c:/Users/mudit/OneDrive/Desktop/NetArchitect/docs/simulator_validation_guide.md).
-  - Details hardware model mapping and validation steps for Cisco Packet Tracer 9.0.1 (installed at `C:\Program Files\Cisco Packet Tracer 9.0.1\bin\PacketTracer.exe`).
-- **Submission Checklist:**
-  - Located at [`SUBMISSION_CHECKLIST.md`](file:///c:/Users/mudit/OneDrive/Desktop/NetArchitect/SUBMISSION_CHECKLIST.md).
+  - `exports/campus_lan/`: 7 device `.cfg` files, combined scenario config, and README.
+  - `exports/metro_man/`: 3 device `.cfg` files, combined scenario config, and README.
+  - `exports/global_wan/`: 5 device `.cfg` files, combined scenario config, and README.
+- **AI Engineering Audit Log & Packet Flow Analysis:**
+  - Located in root at [`ai_audit_log.md`](ai_audit_log.md).
+  - Documents 4 genuine AI-generated networking mistakes discovered and corrected during development, followed by an end-to-end packet-flow trace (Host-A to Server-B).
+- **Export Generator Script:**
+  - `backend/generate_exports.py`: Reusable script that invokes the pipeline engines to regenerate all three configuration sets.
 
 ---
 
-## 8. Known Limitations & College Mini-Project Scope
+## 8. Known Limitations & Engineering Considerations
 
-1. **Hardware Interface Inventories:** Generated interface identifiers (`GigabitEthernet0/X`, `1/0/X`) are illustrative templates derived from logical topology connections. Deploying to physical chassis requires mapping to the target switch/router port slots.
-2. **External BGP Carrier IPs:** Carrier peering IPs require ISP coordination. NetArchitect generates explicit `! TODO:` comments rather than fabricating test IP addresses.
-3. **Administrative Passwords:** Generates administrative user templates (`username admin privilege 15 secret <SPECIFY_SECURE_PASSWORD>`) with instructions to generate RSA host keys; production credentials are never hardcoded.
+1. **Hardware Interface Mapping:** Interface identifiers (`GigabitEthernet0/X`, `1/0/X`) are modular templates generated from logical topology connections. Physical switch chassis or network simulators with different slot/port layouts (such as FastEthernet on access switches) require mapping interface names to the target device hardware.
+2. **External Carrier Transit:** ISP BGP peering addresses are external carrier assignments. The engine generates explicit `! TODO:` comments and engineering warnings rather than inventing unassigned carrier IPs.
+3. **Illustrative Loopback Router IDs:** When a design does not specify dedicated management loopback subnets, router IDs default to illustrative templates (`10.255.0.X`) with prominent disclaimer banners.
+4. **First Hop Redundancy (FHRP):** Multi-switch distribution tiers generate SVI default gateways for the allocated subnets. In active-active multi-distribution designs, deploying to physical hardware requires configuring FHRP protocols (HSRP or VRRP) to manage shared virtual gateway addresses.
+5. **OSPF Multi-Area ABR Scope:** ABR routers currently bind all design subnets across Area 0 and regional area network statements; physical deployments should tailor network statements to area-specific interface subnets.
+6. **Simulator Validation Status:** All Cisco IOS configurations have been validated through source-level syntactic audits and automated pipeline tests. Live runtime execution in network simulators (Packet Tracer / GNS3) has not been performed in this automated environment.
+7. **Administrative Passwords:** Generates administrative user templates (`username admin privilege 15 secret <SPECIFY_SECURE_PASSWORD>`) with instructions to generate RSA host keys; production credentials are never hardcoded.

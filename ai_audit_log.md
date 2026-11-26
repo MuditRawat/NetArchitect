@@ -166,13 +166,13 @@ This packet-flow analysis traces an Ethernet frame and IPv4 packet through a rep
 [Data Center Distribution: dist-sw-2a]
         │ (SVI Vlan20: 10.10.2.1 ──> ARP / FIB)
         ▼ (Access Port: VLAN 20)
-[Server-B: 10.10.2.50/27] (VLAN 20)
+[Server-B: 10.10.2.15/27] (VLAN 20)
 ```
 
 ### 1. Source Host Transmission Decision
 - **Source Node:** Host-A (`10.10.1.15`, Subnet Mask `255.255.255.192` [`/26`]).
-- **Destination Node:** Server-B (`10.10.2.50`, Subnet Mask `255.255.255.224` [`/27`]).
-- **Subnet Comparison:** Host-A computes the bitwise AND of destination `10.10.2.50` and its own mask `255.255.255.192` resulting in `10.10.2.0`, which does NOT match Host-A's local subnet ID `10.10.1.0`.
+- **Destination Node:** Server-B (`10.10.2.15`, Subnet Mask `255.255.255.224` [`/27`]).
+- **Subnet Comparison:** Host-A computes the bitwise AND of destination `10.10.2.15` and its own mask `255.255.255.192` resulting in `10.10.2.0`, which does NOT match Host-A's local subnet ID `10.10.1.0`.
 - **Gateway ARP Lookup:** Host-A determines the destination is off-subnet. It targets its configured default gateway `10.10.1.1`.
 - If gateway MAC is not in ARP cache, Host-A broadcasts an ARP Request: `Who has 10.10.1.1? Tell 10.10.1.15`.
 
@@ -189,7 +189,7 @@ This packet-flow analysis traces an Ethernet frame and IPv4 packet through a rep
 - **L2 De-encapsulation:** Switch strips the Layer 2 Ethernet header and examines the IPv4 packet payload.
 - **TTL Decrement & Routing Table Lookup:**
   - IP header TTL is decremented by 1 (e.g. 64 -> 63); checksum is recomputed.
-  - Forwarding Information Base (FIB) lookup for destination `10.10.2.50`.
+  - Forwarding Information Base (FIB) lookup for destination `10.10.2.15`.
   - The routing table contains an OSPF inter-area or intra-area route for `10.10.2.0/27` learned via OSPF Area 0 from `core-sw-01` with next-hop IP `10.255.0.1` over routed interface `GigabitEthernet0/1`.
 
 ### 4. Core Router Backbone Transit (OSPF Area 0)
@@ -199,8 +199,8 @@ This packet-flow analysis traces an Ethernet frame and IPv4 packet through a rep
 
 ### 5. Destination Distribution & Final Delivery
 - **Device:** Distribution Switch `dist-sw-2a`.
-- **Direct Route Match:** `dist-sw-2a` owns `interface Vlan20` with IP `10.10.2.1/27`. Destination `10.10.2.50` matches its directly connected subnet.
-- **ARP Resolution:** `dist-sw-2a` consults its ARP table for `10.10.2.50`. If absent, it broadcasts an ARP request on VLAN 20.
+- **Direct Route Match:** `dist-sw-2a` owns `interface Vlan20` with IP `10.10.2.1/27`. Destination `10.10.2.15` matches its directly connected subnet (`10.10.2.0/27`).
+- **ARP Resolution:** `dist-sw-2a` consults its ARP table for `10.10.2.15`. If absent, it broadcasts an ARP request on VLAN 20.
 - **Layer 2 Encapsulation:** `dist-sw-2a` encapsulates the packet into an Ethernet frame:
   - Destination MAC: Server-B's physical MAC address.
   - Source MAC: SVI Vlan20's virtual MAC address.
