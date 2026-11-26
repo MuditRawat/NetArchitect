@@ -1,8 +1,11 @@
 # NetArchitect — Network Recommendation and Cisco IOS Configuration Engine
 
+> **Deterministic enterprise network design and Cisco IOS configuration synthesis engine.** Features automated VLSM subnet allocation, IEEE 802.3 physical media selection, OSPF/BGP routing architecture, and hierarchical topology recommendations.
+
 **Course:** CIC-307 Computer Networks  
 **Project:** NetArchitect Academic Mini-Project  
 **GitHub Repository:** [MuditRawat/NetArchitect](https://github.com/MuditRawat/NetArchitect)  
+**Topics:** `computer-networks` • `network-automation` • `cisco-ios` • `vlsm` • `fastapi` • `react` • `ospf` • `bgp`  
 **License:** Educational / Academic Use  
 
 ---
